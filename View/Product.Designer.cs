@@ -41,6 +41,7 @@
             txtUnitPrice = new TextBox();
             txtQuantity = new TextBox();
             dgvProduct = new DataGridView();
+            Select = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvProduct).BeginInit();
             SuspendLayout();
             // 
@@ -166,11 +167,19 @@
             // dgvProduct
             // 
             dgvProduct.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvProduct.Columns.AddRange(new DataGridViewColumn[] { Select });
             dgvProduct.Location = new Point(33, 303);
             dgvProduct.Name = "dgvProduct";
             dgvProduct.RowHeadersWidth = 51;
             dgvProduct.Size = new Size(720, 135);
             dgvProduct.TabIndex = 15;
+            // 
+            // Select
+            // 
+            Select.HeaderText = "Select";
+            Select.MinimumWidth = 6;
+            Select.Name = "Select";
+            Select.Width = 125;
             // 
             // Product
             // 
@@ -213,5 +222,6 @@
         private TextBox txtUnitPrice;
         private TextBox txtQuantity;
         private DataGridView dgvProduct;
+        private DataGridViewCheckBoxColumn Select;
     }
 }

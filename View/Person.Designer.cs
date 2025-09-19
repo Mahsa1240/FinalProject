@@ -37,6 +37,7 @@
             label1 = new Label();
             label2 = new Label();
             dgvPerson = new DataGridView();
+            Select = new DataGridViewCheckBoxColumn();
             txtFirstName = new TextBox();
             label5 = new Label();
             txtLastName = new TextBox();
@@ -118,7 +119,7 @@
             label1.Size = new Size(91, 19);
             label1.TabIndex = 5;
             label1.Text = "First name:";
-            label1.Click += label1_Click_1;
+            //label1.Click += label1_Click_1;
             // 
             // label2
             // 
@@ -133,11 +134,20 @@
             // dgvPerson
             // 
             dgvPerson.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPerson.Columns.AddRange(new DataGridViewColumn[] { Select });
             dgvPerson.Location = new Point(42, 275);
             dgvPerson.Name = "dgvPerson";
             dgvPerson.RowHeadersWidth = 51;
             dgvPerson.Size = new Size(725, 146);
             dgvPerson.TabIndex = 9;
+            dgvPerson.CurrentCellDirtyStateChanged += Person_Load;
+            // 
+            // Select
+            // 
+            Select.HeaderText = "Select";
+            Select.MinimumWidth = 6;
+            Select.Name = "Select";
+            Select.Width = 125;
             // 
             // txtFirstName
             // 
@@ -214,5 +224,6 @@
         private Label label5;
         private TextBox txtLastName;
         private Label label4;
+        private DataGridViewCheckBoxColumn Select;
     }
 }
